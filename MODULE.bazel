@@ -1,0 +1,30 @@
+module(
+    name = "ai4s",
+    version = "0.1.0",
+)
+
+bazel_dep(
+    name = "rules_rust",
+    version = "0.75.0",
+)
+
+rust = use_extension(
+    "@rules_rust//rust:extension.bzl",
+    "rust",
+)
+
+rust.toolchain(
+    edition = "2024",
+    versions = ["1.100.1"],
+    extra_target_triples = [
+        "aarch64-apple-darwin",
+        "x86_64-apple-darwin",
+        "aarch64-unknown-linux-gnu",
+        "x86_64-unknown-linux-gnu",
+        "x86_64-pc-windows-gnu",
+    ],
+)
+
+use_repo(rust, "rust_toolchain")
+
+register_toolchains("@rust_toolchains//:all")

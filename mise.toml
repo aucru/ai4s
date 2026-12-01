@@ -1,0 +1,3 @@
+[tools]
+bazel = "9.3.2"
+rust = { version = "stable", profile = "default", components = ["rust-src", "rust-analyzer"] }

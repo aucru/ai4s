@@ -1,0 +1,9 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary")
+
+rust_binary(
+    name = "ai4s",
+    srcs = ["main.rs"],
+    edition = "2024",
+)
+
+package(default_visibility = ["//visibility:private"])

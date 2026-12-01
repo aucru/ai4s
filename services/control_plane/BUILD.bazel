@@ -1,0 +1,14 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+rust_binary(
+    name = "control_plane",
+    crate_name = "ai4s_control_plane",
+    srcs = glob(["src/**/*.rs"]),
+    crate_root = "src/main.rs",
+    edition = "2024",
+)
+
+rust_test(
+    name = "control_plane_test",
+    crate = ":control_plane",
+)
